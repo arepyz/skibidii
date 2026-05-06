@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HACKING SYSTEM...</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      overflow: hidden;
+    }
+
+    .title {
+      color: red;
+      font-size: 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .box {
+      padding: 20px;
+      height: 60vh;
+      overflow: hidden;
+    }
+
+    .line {
+      white-space: pre;
+    }
+
+    .loading-container {
+      width: 80%;
+      margin: 20px auto;
+      border: 1px solid #00ff00;
+      height: 20px;
+    }
+
+    .loading-bar {
+      height: 100%;
+      width: 0%;
+      background: #00ff00;
+      transition: width 0.3s;
+    }
+
+    .percent {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .final {
+      text-align: center;
+      color: red;
+      font-size: 18px;
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="title">⚠ SYSTEM BREACH DETECTED ⚠</div>
+
+<div class="loading-container">
+  <div class="loading-bar" id="bar"></div>
+</div>
+
+<div class="percent" id="percent">0%</div>
+
+<div class="box" id="box"></div>
+
+<div class="final" id="final">
+YOU HAVE BEEN HACKED BY AREPYZZBLACKHAT 💀<br>
+YOUR DEVICE IS NOW UNDER CONTROL ⚠
+</div>
+
+<script>
+let box = document.getElementById("box");
+let bar = document.getElementById("bar");
+let percent = document.getElementById("percent");
+let final = document.getElementById("final");
+
+let logs = [
+"Connecting to server...",
+"Bypassing firewall...",
+"Accessing mainframe...",
+"Decrypting passwords...",
+"Downloading data...",
+"Injecting virus...",
+"Stealing files...",
+"Access granted ✔",
+"IP TRACE: 192.168.0.1",
+"DEVICE COMPROMISED ⚠",
+"ALL SYSTEMS CONTROLLED..."
+];
+
+let i = 0;
+let progress = 0;
+
+function load(){
+  if(progress <= 100){
+    bar.style.width = progress + "%";
+    percent.innerText = progress + "%";
+    progress++;
+    setTimeout(load, 60);
+  }
+}
+
+function addLine(){
+  if(i < logs.length){
+    let div = document.createElement("div");
+    div.className = "line";
+    div.innerText = logs[i];
+    box.appendChild(div);
+    i++;
+    setTimeout(addLine, 600);
+  } else {
+    final.style.display = "block";
+  }
+}
+
+load();
+addLine();
+</script>
+
+</body>
+</html>
